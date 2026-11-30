@@ -313,7 +313,7 @@ def eatStructuredPage(root, page, donefootnotes):
                 print("Ordered list starting at", elem.number, file=sys.stderr)
                 print(elem, file=sys.stderr)
                 raise RuntimeError
-            li = Tag("li", elem.content)
+            li = Tag("li", htmlformat(elem.content))
             li.number = 1
             ol = Tag("ol", li)
             tagstack = [ol, li]
@@ -325,7 +325,8 @@ def eatStructuredPage(root, page, donefootnotes):
                 key = elem.content[6:]
             else:
                 key = elem.content
-            h1 = Tag(f'h1 id="{key}"', f'<a href="#{key}">{elem.content}</a>')
+            h1 = Tag(f'h1 id="{key}"',
+                     f'<a href="#{key}">{htmlformat(elem.content)}</a>')
             root.add(h1)
             continue
         if type(elem) is elements.NumberedHeading:
