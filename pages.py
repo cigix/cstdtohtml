@@ -77,6 +77,10 @@ class Page:
 
                 for line in lines:
                     if line[:margin].strip():
+                        # In Annex H, a line can start with a reference such
+                        # as 7.3.6, not a paragraph number in the margin.
+                        if re.match(r"\s*\d+\.\d+", line):
+                            return False
                         try:
                             int(line[:margin])
                         except ValueError:
